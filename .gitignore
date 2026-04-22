@@ -1,0 +1,9 @@
+# Build kimenetek
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+

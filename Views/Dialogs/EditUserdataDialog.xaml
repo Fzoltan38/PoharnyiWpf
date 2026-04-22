@@ -1,0 +1,66 @@
+<Window x:Class="PoharnyiWpf.Views.Dialogs.EditUserdataDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        SizeToContent="Height"
+        Width="420"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                   FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"
+                   Margin="0,0,0,20"/>
+
+        <!-- Felhasználónév -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Felhasználónév *" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="tbUsername"
+                     Text="{Binding EditItem.Username, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource FormTextBox}"/>
+        </StackPanel>
+
+        <!-- Email -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="Email *" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="tbEmail"
+                     Text="{Binding EditItem.Email, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource FormTextBox}"/>
+        </StackPanel>
+
+        <!-- Szerepkör -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
+            <TextBlock Text="Szerepkör *" Style="{StaticResource FormLabel}"/>
+            <ComboBox x:Name="cbSzerepkor"
+                      ItemsSource="{Binding Szerepkorok}"
+                      SelectedItem="{Binding EditItem.Szerepkor}"
+                      FontSize="13" Padding="8,6" Height="36"/>
+        </StackPanel>
+
+        <!-- Jelszó -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,24">
+            <TextBlock Style="{StaticResource FormLabel}">
+                <Run Text="Új jelszó"/>
+                <Run Text=" (üresen hagyva nem változik)" Foreground="{StaticResource SubtextBrush}" FontWeight="Normal"/>
+            </TextBlock>
+            <PasswordBox x:Name="pbNewPassword"
+                         Style="{StaticResource FormPasswordBox}"/>
+        </StackPanel>
+
+        <!-- Gombok -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Mégse" Style="{StaticResource NeutralButton}"
+                    Width="90" Margin="0,0,8,0" Click="CancelButton_Click"/>
+            <Button Content="Mentés" Style="{StaticResource PrimaryButton}"
+                    Width="90" Click="SaveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
